@@ -4,7 +4,7 @@ const resume=import.meta.env.BASE_URL+'Ashish_Singh_Resume.pdf';
 const featured=[...featuredProjects].sort((a,b)=>Number(a.number)-Number(b.number));
 const sortedAwards=[...achievements].sort((a,b)=>Number(b.type.includes('Award Winner'))-Number(a.type.includes('Award Winner')));
 function submitContact(e){e.preventDefault();const f=e.currentTarget;const name=f.querySelector('#cf-name').value.trim(),email=f.querySelector('#cf-email').value.trim(),message=f.querySelector('#cf-message').value.trim();window.location.href='mailto:ashishsingh100580@gmail.com?subject='+encodeURIComponent('Portfolio contact from '+name)+'&body='+encodeURIComponent(message+'\n\n— '+name+' ('+email+')');}
-function ProjectCard({p,featured=false}){return <div className={'project-card'+(featured?' featured':'')+(p.flagship?' flagship':'')}><div className="project-header"><div className="project-header-left">{featured&&<span className="project-number">{p.number}</span>}<div className="project-icon">{p.icon}</div></div><div className="project-links"><a href={p.live} target="_blank" rel="noopener noreferrer" className="project-link" title="Live Demo" aria-label={p.name+' live demo'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><a href={p.github} target="_blank" rel="noopener noreferrer" className="project-link" title="GitHub" aria-label={p.name+' GitHub repository'}>&lt;/&gt;</a></div></div><div className="project-name">{p.name}</div><div className="project-subtitle">{p.subtitle}</div>{p.category&&<div className="project-category">{p.category}</div>}<p className="project-desc">{p.description}</p>{p.note&&<p className="project-note">{p.note}</p>}{p.evidence&&<p className="project-evidence"><a href={p.evidence} target="_blank" rel="noopener noreferrer">Engineering update / merged PR ↗</a></p>}<div className="project-features">{p.features.map(f=><span key={f} className="feature-tag">{f}</span>)}</div><div className="project-stack">{p.stack.map(t=><span key={t} className="stack-tag">{t}</span>)}</div><div className="project-actions"><a href={p.live} target="_blank" rel="noopener noreferrer" className="project-btn live">Live Demo →</a><a href={p.github} target="_blank" rel="noopener noreferrer" className="project-btn code">GitHub →</a></div></div>}
+function ProjectCard({p,featured=false}){return <div className={'project-card'+(featured?' featured':'')+(p.flagship?' flagship':'')}><div className="project-header"><div className="project-header-left">{featured&&<span className="project-number">{p.number}</span>}<div className="project-icon">{p.icon}</div></div><div className="project-links"><a href={p.live} target="_blank" rel="noopener noreferrer" className="project-link" title="Live Demo" aria-label={p.name+' live demo'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><a href={p.github} target="_blank" rel="noopener noreferrer" className="project-link" title="GitHub" aria-label={p.name+' GitHub repository'}>&lt;/&gt;</a></div></div><h3 className="project-name">{p.name}</h3><div className="project-subtitle">{p.subtitle}</div>{p.category&&<div className="project-category">{p.category}</div>}<p className="project-desc">{p.description}</p>{p.note&&<p className="project-note">{p.note}</p>}{p.evidence&&<p className="project-evidence"><a href={p.evidence} target="_blank" rel="noopener noreferrer">Engineering update / PR ↗</a></p>}<div className="project-features">{p.features.map(f=><span key={f} className="feature-tag">{f}</span>)}</div><div className="project-stack">{p.stack.map(t=><span key={t} className="stack-tag">{t}</span>)}</div><div className="project-actions"><a href={p.live} target="_blank" rel="noopener noreferrer" className="project-btn live">Live Demo →</a><a href={p.github} target="_blank" rel="noopener noreferrer" className="project-btn code">GitHub →</a></div></div>}
 function Hero(){return (<section className="hero" id="home">
   <div className="hero-bg">
     <div className="grid-lines"></div>
@@ -26,12 +26,12 @@ function Hero(){return (<section className="hero" id="home">
     </div>
   </div>
 
-  <div className="hero-content">
+  <div className="hero-layout"><div className="hero-content">
     <div className="hero-badge">CSE (AI/ML) · NIET Greater Noida · 2025–2029</div>
     <h1 className="hero-name">Ashish Singh</h1>
     <p className="hero-role">// Full-Stack Developer &amp; AI/ML Student</p>
-    <h2 className="hero-heading">Building Real-World Products with AI, Code &amp; Systems.</h2>
-    <p className="hero-desc">I build AI-powered and full-stack applications that turn practical problems into usable products — from intelligent urban and disaster-response systems to career platforms and management software.</p>
+    <h2 className="hero-heading">Building real-world products with <span>AI &amp; engineering.</span></h2>
+    <p className="hero-desc">I turn practical problems into usable software — from smart-city safety and environmental intelligence to career platforms and full-stack systems.</p>
 
     <a className="hero-award inline-flex items-center gap-2" href="#achievements">🏆 SEGUE 3.0 Diversity Champion · ₹25,000 team prize</a>
     <div className="hero-btns">
@@ -68,7 +68,7 @@ function Hero(){return (<section className="hero" id="home">
         Email
       </a>
     </div>
-  </div>
+  </div><aside className="hero-showcase" aria-label="Featured engineering work"><div className="showcase-top"><span><i/> SELECTED WORK</span><span>01 / 08</span></div><a href="#projects" className="showcase-art" aria-label="Explore UrbanPulse Guardian AI"><svg viewBox="0 0 320 188" aria-hidden="true"><defs><pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26364a" strokeWidth=".6"/></pattern></defs><rect width="320" height="188" fill="url(#map-grid)"/><g stroke="#344d64" strokeWidth="5" fill="none"><path d="M-10 44L85 62 144 32 240 70 330 45M-10 124L65 104 149 145 215 113 330 144M62 -10L85 62 65 104 90 200M168 -10L144 32 161 93 149 145 175 200M266 -10L240 70 215 113 237 200"/><path d="M0 83L161 93 320 96" strokeWidth="3"/></g><g stroke="#82d8cf" fill="none" strokeWidth="2"><path d="M65 104L85 62 144 32 161 93 215 113 240 70" strokeDasharray="5 4"/><circle cx="85" cy="62" r="13"/><circle cx="161" cy="93" r="20" opacity=".5"/><circle cx="215" cy="113" r="12"/></g><g fill="#a1ecda"><circle cx="85" cy="62" r="4"/><circle cx="161" cy="93" r="5"/><circle cx="215" cy="113" r="4"/></g></svg><div className="showcase-art-caption"><span>URBAN SYSTEMS / AI · CONCEPT ART</span><span>↗</span></div></a><div className="showcase-info"><span>TEAM AWARD · SEGUE 3.0</span><h3>UrbanPulse Guardian AI</h3><p>Smart-city safety and AI-assisted infrastructure insights.</p><a href="#featured-projects-grid">Explore project →</a></div><div className="showcase-metrics"><div><strong>8</strong><span>Projects</span></div><div><strong>5</strong><span>Featured</span></div><div><strong>₹25k</strong><span>Team prize</span></div></div></aside></div>
 </section>);}
 function About(){return (<section id="about">
   <div className="container fade-up">
@@ -105,25 +105,25 @@ function About(){return (<section id="about">
     </div>
   </div>
 </section>);}
-function Projects(){return (<section id="projects">
+function Projects(){const [query,setQuery]=useState("");const [scope,setScope]=useState("All");const matches=p=>[p.name,p.subtitle,p.description,...p.stack,...p.features].join(" ").toLowerCase().includes(query.trim().toLowerCase());const first=scope==="Additional"?[]:featured.filter(matches),second=scope==="Featured"?[]:additionalProjects.filter(matches);return (<section id="projects">
   <div className="container fade-up">
     <div className="section-label">Projects</div>
     <h2 className="section-title">Things I've actually built.</h2>
-    <p className="section-desc">Selected projects with source code, demos and transparent development status.</p>
+    <p className="section-desc">Selected projects with source code, demos and transparent development status.</p><div className="project-toolbar"><div className="project-filters" role="group" aria-label="Filter projects">{["All","Featured","Additional"].map(f=><button key={f} type="button" aria-pressed={scope===f} onClick={()=>setScope(f)}>{f}</button>)}</div><div className="project-search"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search projects" placeholder="Search project or technology…" value={query} onChange={e=>setQuery(e.target.value)}/></div></div><p className="project-result" aria-live="polite">{first.length+second.length} of 8 projects</p>
 
-    <div className="projects-subhead">
+    {first.length>0&&<><div className="projects-subhead">
       <h3>Featured Projects</h3>
       <div className="line"></div>
-      <span className="tag">05 builds</span>
+      <span className="tag">{String(first.length).padStart(2,"0")} builds</span>
     </div>
-    <div className="projects-grid featured" id="featured-projects-grid">{featured.map(p=><ProjectCard key={p.name} p={p} featured/>)}</div>
+    <div className="projects-grid featured" id="featured-projects-grid">{first.map(p=><ProjectCard key={p.name} p={p} featured/>)}</div></>}
 
-    <div className="projects-subhead">
+    {second.length>0&&<><div className="projects-subhead">
       <h3>Additional Projects</h3>
       <div className="line"></div>
-      <span className="tag">03 builds</span>
+      <span className="tag">{String(second.length).padStart(2,"0")} builds</span>
     </div>
-    <div className="projects-grid" id="additional-projects-grid">{additionalProjects.map(p=><ProjectCard key={p.name} p={p}/>)}</div>
+    <div className="projects-grid" id="additional-projects-grid">{second.map(p=><ProjectCard key={p.name} p={p}/>)}</div></>}{first.length+second.length===0&&<div className="project-empty">No matching projects. <button type="button" onClick={()=>{setScope("All");setQuery("");}}>Clear filters</button></div>}
 
     <div className="exploring-strip">
       <span className="exp-label">// Now exploring:</span>
