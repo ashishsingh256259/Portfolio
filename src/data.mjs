@@ -74,9 +74,10 @@ export const additionalProjects = [
       icon: '🎓',
       name: 'UniConnect',
       subtitle: 'Academic Communication Platform',
-      description: 'A browser-based student-teacher communication prototype with notices, anonymous doubts, polls and simulated messaging. Persistent backend and real role authorization are planned.',
+      description: 'A browser-based student-teacher communication prototype with notices, anonymous doubts, polls and simulated messaging. A Supabase backend upgrade is staged in a separate pull request; production integration is not yet verified.',
       features: ['Anonymous Doubts', 'Notice Board', 'Polling System', 'Role-switching Demo'],
       stack: ['HTML', 'CSS', 'JavaScript'],
+      evidence: 'https://github.com/ashishsingh256259/uniconnet/pull/2',
       live: 'https://ashishsingh256259.github.io/uniconnet/',
       github: 'https://github.com/ashishsingh256259/uniconnet.git'
     },
@@ -86,8 +87,10 @@ export const additionalProjects = [
       subtitle: 'DSA-Based Coupon Management System',
       description: 'A hands-on DSA project applying hash tables, stacks, and queues to a working coupon and discount management system — turning abstract data structures into something tangible.',
       features: ['Hash Table Lookup', 'Stack Undo Flow', 'Queue Simulation', 'DSA Visualization'],
-      stack: ['React.js', 'JavaScript', 'Tailwind CSS'],
-      live: 'https://ashishsingh256259.github.io/coupon_management/',
+      stack: ['React.js', 'JavaScript', 'Vite', 'CSS'],
+      note: 'Live React dashboard with local browser storage, light/dark themes and automated engine tests.',
+      evidence: 'https://github.com/ashishsingh256259/coupon_management/pull/2',
+      live: 'https://couponmanagement-one.vercel.app/',
       github: 'https://github.com/ashishsingh256259/coupon_management.git'
     }
   ];
