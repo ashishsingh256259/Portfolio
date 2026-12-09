@@ -5,3 +5,27 @@ test.beforeAll(async()=>{server=spawn('npm',['run','preview','--','--host','127.
 test.afterAll(()=>server?.kill());
 test('desktop renders, filters and resume works',async({page,request})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/');await expect(page.getByRole('heading',{level:1})).toContainText('Ashish Singh');await expect(page.locator('#projects .project-card')).toHaveCount(8);await expect(page.locator('#featured-projects-grid .project-card')).toHaveCount(5);await expect(page.locator('#featured-projects-grid .project-card').first()).toContainText('UrbanPulse');await expect(page.locator('#additional-projects-grid .project-card')).toHaveCount(3);const pdf=await request.get('http://127.0.0.1:4173/Ashish_Singh_Resume.pdf');expect(pdf.ok()).toBeTruthy();expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');expect(errors).toEqual([]);});
 test('mobile menu and layout',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:4173/');await page.getByRole('button',{name:'Open menu',exact:true}).click();await expect(page.getByRole('dialog',{name:'Mobile navigation'})).toBeVisible();await page.getByRole('dialog',{name:'Mobile navigation'}).getByRole('link',{name:'Skills',exact:true}).click();await expect(page.locator('#mobileMenu')).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();});
+
+
+test('project search and scope filters work',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/');
+ await page.getByRole('button',{name:'Additional',exact:true}).click();
+ await expect(page.locator('#projects .project-card')).toHaveCount(3);
+ await page.getByRole('searchbox',{name:'Search projects'}).fill('CouponDS');
+ await expect(page.locator('#projects .project-card')).toHaveCount(1);
+ await expect(page.locator('#projects .project-card')).toContainText('CouponDS');
+ await page.getByRole('searchbox',{name:'Search projects'}).fill('no-such-project-xyz');
+ await expect(page.getByText('No matching projects.')).toBeVisible();
+ await page.getByRole('button',{name:'Clear filters'}).click();
+ await expect(page.locator('#projects .project-card')).toHaveCount(8);
+});
+test('hero icons remain bounded at small and desktop widths',async({page})=>{
+ for(const width of [320,360,390,768,1440]){
+  await page.setViewportSize({width,height:844});
+  await page.goto('http://127.0.0.1:4173/');
+  const icons=await page.locator('.hero-btns > a > svg').evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
+  expect(icons).toHaveLength(3);for(const icon of icons){expect(icon.width).toBeLessThanOrEqual(18);expect(icon.height).toBeLessThanOrEqual(18);}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+  await expect(page.locator('.hero-showcase')).toBeVisible();
+ }
+});
