@@ -162,6 +162,15 @@ RESQ-X is designed as a connected disaster-response operating system for coordin
 
 ---
 
+### 📚 The Student OS
+
+Free local-first student workspace for semester planning, resume building, career preparation and visual learning, with a resource library and copyable AI prompts. Browser data can be backed up; cloud sync is not provided.
+
+Live: https://the-student-os-seven.vercel.app/  
+GitHub: https://github.com/ashishsingh256259/the-student-os
+
+---
+
 ## 📦 Additional Projects
 
 ### 🅿️ Smart Parking System
@@ -192,7 +201,7 @@ A DSA-oriented coupon and discount code management application focused on applyi
 
 **Tech:** HTML, CSS, JavaScript and DSA concepts
 
-🔗 Live: https://ashishsingh256259.github.io/coupon_management/  
+🔗 Live: https://couponmanagement-one.vercel.app/  
 🔗 GitHub: https://github.com/ashishsingh256259/coupon_management
 
 ---
