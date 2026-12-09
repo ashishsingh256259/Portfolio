@@ -56,6 +56,18 @@ export const featuredProjects = [
       live: 'https://resq-x-sage.vercel.app/',
       github: 'https://github.com/itxabhishek209-hash/RESQ-X.git',
       note: 'Built with a hackathon team — GitHub repository hosted under a teammate\u2019s account.'
+    },
+    {
+      number: '06', icon: '📚',
+      name: 'The Student OS',
+      subtitle: 'Student Productivity & Visual Learning Workspace',
+      category: 'Education · Productivity · Web App',
+      description: 'A free student workspace for semester planning, resume building, career preparation and independent learning. The visual learning library includes subject resources and copyable AI prompts.',
+      features: ['Semester Planner','Resume Builder','Visual Learning Library','AI Prompt Library','Career Preparation','Private Backup Export'],
+      stack: ['HTML','CSS','JavaScript','Service Worker','Browser Storage'],
+      note: 'Local-first workspace: data stays in the current browser; no account or cloud synchronization required.',
+      live: 'https://the-student-os-seven.vercel.app/',
+      github: 'https://github.com/ashishsingh256259/the-student-os'
     }
   ];
 
@@ -97,11 +109,12 @@ export const additionalProjects = [
 
 export const githubData = {
     stats: [
-      { val: '8', label: 'Showcased builds' },
-      { val: '5', label: 'Featured projects' },
+      { val: String(featuredProjects.length+additionalProjects.length), label: 'Showcased builds' },
+      { val: String(featuredProjects.length), label: 'Featured projects' },
       { val: '1', label: 'Hackathon award' }
     ],
     repos: [
+      { name: 'the-student-os', desc: 'Local-first student productivity and visual learning workspace.', lang: 'JavaScript', tags: 'Web App · Education', color: '#9ae4d6', url: 'https://github.com/ashishsingh256259/the-student-os' },
       { name: 'ThermoGuard', desc: 'Geospatial AI fire-risk intelligence platform.', lang: 'JavaScript', tags: 'React · AI APIs', color: '#f5e642', url: 'https://github.com/ashi256259/ThermoGuard-Ai' },
       { name: 'URBAN', desc: 'UrbanPulse Guardian AI — smart-city safety concept.', lang: 'JavaScript', tags: 'React · Firebase', color: '#00e5ff', url: 'https://github.com/ashishsingh256259/Urban-Pulse' },
       { name: 'Mentor (FORGE)', desc: 'AI-powered career ecosystem with mentor integration, ATS resume analysis, and recruiter dashboards.', lang: 'JavaScript', tags: 'React · Firebase', color: '#3b82f6', url: 'https://github.com/ashishsingh256259/Mentor.git' },
