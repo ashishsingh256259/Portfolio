@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { RoleCard, ThemeSwitch, WorldDoors, Spotlight, JourneyYears, useCinematicMotion } from './Cinematic';
 import { featuredProjects, additionalProjects, githubData, certifications, achievements } from './data.mjs';
 const resume=import.meta.env.BASE_URL+'Ashish_Singh_Resume.pdf';
 const featured=[...featuredProjects].sort((a,b)=>Number(a.number)-Number(b.number));
@@ -29,9 +30,9 @@ function Hero(){return (<section className="hero" id="home">
 
   <div className="hero-layout"><div className="hero-content">
     <div className="hero-badge">CSE (AI/ML) · NIET Greater Noida · 2025–2029</div>
-    <h1 className="hero-name">Ashish Singh</h1>
-    <p className="hero-role">// Full-Stack Developer &amp; AI/ML Student</p>
-    <h2 className="hero-heading">Building real-world products with <span>AI &amp; engineering.</span></h2>
+    <p className="hero-hello">Hello, I’m</p><h1 className="hero-name">Ashish Singh<span>.</span></h1>
+    <RoleCard/>
+    <h2 className="hero-heading">Ideas into <span>real things.</span></h2>
     <p className="hero-desc">I turn practical problems into usable software — from smart-city safety and environmental intelligence to career platforms and full-stack systems.</p>
 
     <a className="hero-award inline-flex items-center gap-2" href="#achievements">🏆 SEGUE 3.0 Diversity Champion · ₹25,000 team prize</a>
@@ -265,6 +266,7 @@ function Journey(){return (<section id="journey">
     <h2 className="section-title">2025 — where it all began.</h2>
     <p className="section-desc">An honest timeline. Real projects, real milestones, real progress.</p>
 
+    <JourneyYears/>
     <div className="timeline">
       <div className="timeline-item">
         <div className="timeline-dot">Year 1</div>
@@ -367,7 +369,7 @@ function GitHub(){return (<section className="github-section" id="github">
 function Contact(){return (<section id="contact">
   <div className="container fade-up">
     <div className="section-label">Contact</div>
-    <h2 className="section-title">Have an idea worth building?</h2>
+    <h2 className="section-title">Got a project? Let’s build it together.</h2>
     <p className="section-desc">Open to collaborations, feedback on projects, and interesting conversations about tech.</p>
 
     <div className="contact-grid">
@@ -427,13 +429,15 @@ function Contact(){return (<section id="contact">
   </div>
 </section>);}
 
-export default function App(){const [open,setOpen]=useState(false);const toggleMenu=()=>setOpen(v=>!v);useEffect(()=>{const els=document.querySelectorAll('.fade-up');const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});els.forEach(el=>observer?observer.observe(el):el.classList.add('visible'));const sections=document.querySelectorAll('section[id]');const links=document.querySelectorAll('.nav-links a');function scroll(){let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)current=s.id});links.forEach(a=>{const active=a.getAttribute('href')==='#'+current;a.style.color=active?'var(--yellow)':'';if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}window.addEventListener('scroll',scroll,{passive:true});scroll();return()=>{observer?.disconnect();window.removeEventListener('scroll',scroll)}},[]);useEffect(()=>{function esc(e){if(e.key==='Escape')setOpen(false)}window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[]);return <>
+export default function App(){useCinematicMotion();const [open,setOpen]=useState(false);const toggleMenu=()=>setOpen(v=>!v);useEffect(()=>{const els=document.querySelectorAll('.fade-up');const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});els.forEach(el=>observer?observer.observe(el):el.classList.add('visible'));const sections=document.querySelectorAll('section[id]');const links=document.querySelectorAll('.nav-links a');function scroll(){let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)current=s.id});links.forEach(a=>{const active=a.getAttribute('href')==='#'+current;a.style.color=active?'var(--yellow)':'';if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}window.addEventListener('scroll',scroll,{passive:true});scroll();return()=>{observer?.disconnect();window.removeEventListener('scroll',scroll)}},[]);useEffect(()=>{function esc(e){if(e.key==='Escape')setOpen(false)}window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[]);return <>
 <a href="#main" className="skip-link">Skip to content</a>
 
 
+<div className="reading-progress" aria-hidden="true"/>
 <nav>
   <a href="#home" className="nav-logo">A<span>.</span>Singh</a>
   <ul className="nav-links">
+    <li><a href="#explore">Explore</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -447,6 +451,7 @@ export default function App(){const [open,setOpen]=useState(false);const toggleM
     <a href={resume} download className="nav-cta-ghost">Download Resume</a>
     <a href="mailto:ashishsingh100580@gmail.com" className="nav-cta">Say Hello →</a>
   </div>
+  <ThemeSwitch/>
   <button className="hamburger" onClick={toggleMenu} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
@@ -455,6 +460,7 @@ export default function App(){const [open,setOpen]=useState(false);const toggleM
 
 <div className={open ? "mobile-menu open" : "mobile-menu"} id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <button className="mobile-close" onClick={toggleMenu} aria-label="Close menu">✕</button>
+  <a href="#explore" onClick={toggleMenu}>Explore</a>
   <a href="#about" onClick={toggleMenu}>About</a>
   <a href="#projects" onClick={toggleMenu}>Projects</a>
   <a href="#skills" onClick={toggleMenu}>Skills</a>
@@ -470,6 +476,8 @@ export default function App(){const [open,setOpen]=useState(false);const toggleM
 
 
 <Hero/>
+<WorldDoors/>
+<Spotlight/>
 
 <div className="divider"></div>
 
