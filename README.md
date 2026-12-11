@@ -325,3 +325,7 @@ Cloud Deployment
 ## Portfolio V2 development
 
 React 19 + Vite + Tailwind CSS. Use Node.js 22. Run `npm install`, `npm run dev`, `npm test`, and `npm run build`. The production output is `dist/`, including the existing resume PDF. Vercel configuration builds the Vite app; GitHub Pages must deploy `dist/` rather than serving unbuilt source. Validate the new deployment before switching production.
+
+## Portfolio V4 — Cinematic experience
+
+Interactive perspective doors, rotating role cards with pause/manual selection, original illustrative device graphics, a project spotlight, light/dark preference and year-based journey navigation. React and CSS only; no WebGL or animation-library dependencies. Reduced-motion preferences are respected, and the complete searchable nine-project catalog remains available. Future milestones are labeled as plans; interface illustrations are not screenshots.
