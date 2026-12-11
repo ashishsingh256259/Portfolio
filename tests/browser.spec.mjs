@@ -31,3 +31,38 @@ test('hero icons remain bounded at small and desktop widths',async({page})=>{
 });
 
 test('Student OS appears in featured projects with correct links',async({page})=>{await page.goto('http://127.0.0.1:4173/');const card=page.locator('#featured-projects-grid .project-card').filter({hasText:'The Student OS'});await expect(card).toHaveCount(1);await expect(card.locator('.project-btn.live')).toHaveAttribute('href','https://the-student-os-seven.vercel.app/');await expect(card.locator('.project-btn.code')).toHaveAttribute('href','https://github.com/ashishsingh256259/the-student-os');});
+
+test('cinematic doors open and reveal actual project links',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/');
+ const door=page.locator('.world-door').filter({hasText:'Student experience'});
+ await expect(door).toHaveAttribute('aria-expanded','false');
+ await door.click();await expect(door).toHaveAttribute('aria-expanded','true');
+ const detail=page.locator('#world-detail');
+ await expect(detail.getByRole('link',{name:/The Student OS/})).toHaveAttribute('href','https://the-student-os-seven.vercel.app/');
+ await expect(detail.getByRole('link',{name:/UniConnect/})).toBeVisible();
+ await door.click();await expect(detail).toBeHidden();
+});
+test('showcase, timeline, role selection and theme are interactive',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4173/');
+ await page.getByRole('button',{name:'AI/ML student',exact:true}).click();
+ await expect(page.locator('.role-paper strong')).toHaveText('AI/ML student');
+ await page.getByRole('group',{name:'Choose project showcase'}).getByRole('button',{name:/FORGE/}).click();
+ await expect(page.locator('.spotlight-copy h3')).toHaveText('FORGE');
+ await expect(page.locator('.spotlight-actions').getByRole('link',{name:/Open project/})).toHaveAttribute('href','https://forgee-mentor.vercel.app/');
+ await page.getByRole('button',{name:'2027–29',exact:true}).click();
+ await expect(page.locator('.year-display')).toContainText('PLANNED / FUTURE');
+ await page.getByRole('button',{name:'Switch to light theme'}).click();
+ await expect(page.locator('html')).toHaveAttribute('data-portfolio-theme','light');
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('data-portfolio-theme','light');
+ await page.getByRole('button',{name:'Switch to dark theme'}).click();
+ await expect(page.locator('html')).toHaveAttribute('data-portfolio-theme','dark');
+});
+test('interactive door is usable by keyboard on mobile',async({page})=>{
+ await page.setViewportSize({width:320,height:760});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://127.0.0.1:4173/');
+ const door=page.locator('.world-door').filter({hasText:'AI & intelligence'});
+ await door.focus();await page.keyboard.press('Enter');
+ await expect(door).toHaveAttribute('aria-expanded','true');
+ await expect(page.locator('#world-detail').getByRole('link',{name:/UrbanPulse/})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
